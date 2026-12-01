@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La aventura de las letras · Infografía de proceso</title>
+<style>
+@page{size:A4 portrait;margin:12mm}
+body{margin:0;background:#f7f5f0}
+#gt-infografia{--tinta:#1d2430;--suave:#4a5566;--fondo:#f7f5f0;--papel:#ffffff;--linea:#d9d4c7;
+ --deleg:#1f4e8c;--deleg-f:#e8eef8;--desc:#8a4b00;--desc-f:#fbf0e1;--disc:#5b2f8a;--disc-f:#f1eaf8;--dili:#1b6b3f;--dili-f:#e5f3ea;
+ --docente:#9c3a1e;--docente-f:#fbe9e3;--ia:#24566e;--ia-f:#e3eff4;--nota:#5a4a1a;--nota-f:#fdf7e3;--nota-b:#c9a227;
+ margin:0;background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+#gt-infografia, #gt-infografia *{box-sizing:border-box}
+#gt-infografia .hoja{max-width:820px;margin:0 auto;padding:24px 20px 32px;background:var(--papel)}
+#gt-infografia h1,#gt-infografia h2,#gt-infografia h3{line-height:1.2;margin:0}
+#gt-infografia h2{font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+#gt-infografia h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;font-size:.8rem;flex:none}
+#gt-infografia section{margin:22px 0 0}
+#gt-infografia p{margin:0 0 8px}
+#gt-infografia .gt-cab{border-bottom:3px solid var(--tinta);padding-bottom:14px}
+#gt-infografia .id{font-size:.85rem;font-weight:700;letter-spacing:.06em;color:var(--suave)}
+#gt-infografia .titulo{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
+#gt-infografia .titulo h1{font-size:2.1rem}
+#gt-infografia .titulo svg{flex:none}
+#gt-infografia .meta{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.85rem}
+#gt-infografia .chip{border:1px solid var(--linea);border-radius:999px;padding:3px 10px;background:#fff}
+#gt-infografia .modo{background:var(--tinta);color:#fff;border-color:var(--tinta);font-weight:700}
+#gt-infografia .subt{margin-top:8px;font-size:.9rem;color:var(--suave)}
+#gt-infografia .partida{background:var(--fondo);border-radius:10px;padding:12px 14px;font-size:1.02rem}
+#gt-infografia .leyenda{display:flex;gap:14px;font-size:.82rem;margin:0 0 10px;flex-wrap:wrap}
+#gt-infografia .leyenda span{display:inline-flex;align-items:center;gap:6px}
+#gt-infografia .timeline{list-style:none;margin:0;padding:0;position:relative}
+#gt-infografia .timeline::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:var(--linea)}
+#gt-infografia .step{position:relative;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+#gt-infografia .step .ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;background:#fff;z-index:1}
+#gt-infografia .step .caja{flex:1;border-radius:10px;padding:8px 12px;border-left:5px solid currentColor}
+#gt-infografia .step .rol{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#gt-infografia .step .txt{color:var(--tinta)}
+#gt-infografia .docente{color:var(--docente)}
+#gt-infografia .docente .caja{background:var(--docente-f)}
+#gt-infografia .ia{color:var(--ia)}
+#gt-infografia .ia .caja{background:var(--ia-f)}
+#gt-infografia .mixto{color:var(--disc)}
+#gt-infografia .mixto .caja{background:var(--disc-f)}
+#gt-infografia .bucle{font-size:.8rem;color:var(--suave);margin:2px 0 0}
+#gt-infografia .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gt-infografia .card{border-radius:10px;padding:10px 12px;border-top:6px solid currentColor}
+#gt-infografia .card h3{font-size:1rem;margin-bottom:6px}
+#gt-infografia .card p{color:var(--tinta);font-size:.92rem}
+#gt-infografia .card .ens{font-size:.85rem;color:var(--nota);background:#fffdf5;border-left:3px solid var(--nota-b);padding:4px 8px;margin:6px 0 0;border-radius:0 6px 6px 0}
+#gt-infografia .card .ens b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+#gt-infografia .d-deleg{color:var(--deleg);background:var(--deleg-f)}
+#gt-infografia .d-desc{color:var(--desc);background:var(--desc-f)}
+#gt-infografia .d-disc{color:var(--disc);background:var(--disc-f)}
+#gt-infografia .d-dili{color:var(--dili);background:var(--dili-f)}
+#gt-infografia .nota{background:var(--nota-f);border-left:5px solid var(--nota-b);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--tinta)}
+#gt-infografia .nota .et{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--nota);margin-bottom:4px}
+#gt-infografia .prompt{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.86rem;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:10px 12px;margin:8px 0;line-height:1.65}
+#gt-infografia .m{padding:1px 3px;border-radius:3px}
+#gt-infografia .m-ctx{background:var(--deleg-f);border-bottom:2px solid var(--deleg)}
+#gt-infografia .m-tar{background:var(--desc-f);border-bottom:2px solid var(--desc)}
+#gt-infografia .m-for{background:var(--dili-f);border-bottom:2px solid var(--dili)}
+#gt-infografia .m-cri{background:var(--disc-f);border-bottom:2px solid var(--disc)}
+#gt-infografia .leyenda-p{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem}
+#gt-infografia .leyenda-p span{display:inline-flex;align-items:center;gap:5px}
+#gt-infografia .sw{width:14px;height:10px;border-radius:2px;display:inline-block}
+#gt-infografia .dua{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#gt-infografia .dua .card{color:var(--tinta);background:var(--fondo);border-top-color:var(--tinta)}
+#gt-infografia .dua h3{font-size:.95rem}
+#gt-infografia .dua .mas{font-size:.84rem;color:var(--suave);border-top:1px dashed var(--linea);padding-top:6px;margin-top:6px}
+#gt-infografia .check{margin-top:10px;font-size:.9rem;display:flex;gap:8px;align-items:flex-start}
+#gt-infografia .marco{font-size:.8rem;color:var(--suave);margin-top:4px}
+#gt-infografia .res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#gt-infografia .dato{border:1px solid var(--linea);border-radius:10px;padding:10px;text-align:center}
+#gt-infografia .dato .v{font-size:1.15rem;font-weight:700}
+#gt-infografia .dato .l{font-size:.8rem;color:var(--suave)}
+#gt-infografia ol.pasos{margin:0;padding-left:22px}
+#gt-infografia ol.pasos li,#gt-infografia ul.comp li{margin:0 0 6px}
+#gt-infografia ul.comp{list-style:none;padding-left:0;margin:0}
+#gt-infografia ul.comp li{display:flex;gap:8px;align-items:flex-start}
+#gt-infografia ul.comp svg{flex:none;margin-top:3px}
+#gt-infografia .duo{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#gt-infografia .gt-pie{margin-top:26px;border-top:2px solid var(--tinta);padding-top:10px;font-size:.8rem;color:var(--suave)}
+#gt-infografia .gt-pie p{margin:0 0 4px}
+@media (max-width:620px){#gt-infografia .grid4,#gt-infografia .dua,#gt-infografia .res,#gt-infografia .duo{grid-template-columns:1fr}#gt-infografia .titulo h1{font-size:1.6rem}}
+@media print{body{background:#fff}
+#gt-infografia{background:#fff;font-size:10pt;line-height:1.32}
+#gt-infografia .hoja{max-width:none;padding:0}
+#gt-infografia .subt,#gt-infografia .bucle{display:none}
+#gt-infografia section{margin-top:9px}
+#gt-infografia h2{margin-bottom:5px;font-size:11.5pt;break-after:avoid}
+#gt-infografia .titulo h1{font-size:19pt}
+#gt-infografia .titulo svg{width:36px;height:36px}
+#gt-infografia .gt-cab{padding-bottom:7px}
+#gt-infografia .step{margin-bottom:4px}
+#gt-infografia .step .ico{width:32px;height:32px}
+#gt-infografia .timeline::before{left:15px}
+#gt-infografia .step .caja{padding:4px 9px}
+#gt-infografia .card{padding:6px 9px}
+#gt-infografia .card p,#gt-infografia .dua p{font-size:9.5pt}
+#gt-infografia .card .ens{font-size:8.8pt}
+#gt-infografia .prompt{font-size:8.6pt;line-height:1.45;padding:6px 9px;margin:5px 0}
+#gt-infografia .partida,#gt-infografia .nota{padding:6px 10px}
+#gt-infografia .grid4,#gt-infografia .dua,#gt-infografia .res{gap:6px}
+#gt-infografia .dato{padding:5px}
+#gt-infografia .card,#gt-infografia .step,#gt-infografia .dato,#gt-infografia .nota,#gt-infografia .prompt,#gt-infografia .dua,#gt-infografia .res{break-inside:avoid}
+#gt-infografia .gt-pie{margin-top:8px;padding-top:5px;font-size:8pt}
+#gt-infografia,#gt-infografia *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="gt-infografia"><div class="hoja">
+
+<div class="gt-cab">
+  <div class="id">BANCO DE TAREAS · INFOGRAFÍA DE PROCESO</div>
+  <div class="titulo">
+    <svg width="54" height="54" viewBox="0 0 54 54" role="img" aria-label="Icono de letras sobre una pauta">
+      <rect x="1" y="1" width="52" height="52" rx="10" fill="#1d2430" style="fill:#1d2430"/>
+      <line x1="9" y1="22" x2="45" y2="22" stroke="#ffffff" stroke-width="1.5" style="stroke:#ffffff;stroke-width:1.5"/>
+      <line x1="9" y1="36" x2="45" y2="36" stroke="#ffffff" stroke-width="1.5" style="stroke:#ffffff;stroke-width:1.5"/>
+      <text x="27" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" style="fill:#ffffff;font-family:system-ui,sans-serif">ma</text>
+    </svg>
+    <h1>La aventura de las letras</h1>
+  </div>
+  <div class="meta">
+    <span class="chip"><b>Docente:</b> María Isabel Fernández Marchena</span>
+    <span class="chip"><b>Etapa:</b> Primaria · 1.º</span>
+    <span class="chip"><b>Área:</b> Lengua · lectoescritura</span>
+    <span class="chip"><b>Línea:</b> a) Aula · con adaptación d)</span>
+    <span class="chip"><b>Partida:</b> desde cero</span>
+    <span class="chip"><b>Herramienta:</b> Gemini</span>
+    <span class="chip modo">Modo: Aumentación</span>
+  </div>
+  <p class="subt">Una app de seis minijuegos para empezar a leer y escribir con las vocales y la L, la M, la S y la P, en el aula y en casa.</p>
+</div>
+
+<section id="partida">
+  <h2><span class="n">1</span>El punto de partida</h2>
+  <div class="partida">María Isabel quería reforzar el inicio de la lectoescritura (vocales y consonantes L, M, S y P) con un recurso que el alumnado pudiera usar con autonomía, tanto en el aula como en casa, y con las familias al tanto de cómo acompañar.</div>
+</section>
+
+<section id="flujo">
+  <h2><span class="n">2</span>El flujo, paso a paso</h2>
+  <div class="leyenda">
+    <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#9c3a1e" style="fill:#9c3a1e"/><path d="M2 15c0-4 3-6 6-6s6 2 6 6z" fill="#9c3a1e" style="fill:#9c3a1e"/></svg> Docente</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="#24566e" style="fill:#24566e"/><circle cx="6" cy="8" r="1.4" fill="#fff" style="fill:#fff"/><circle cx="10" cy="8" r="1.4" fill="#fff" style="fill:#fff"/></svg> IA</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3" stroke="#5b2f8a" stroke-width="2" fill="none" style="fill:none;stroke:#5b2f8a;stroke-width:2"/><path d="M12 2v3H9M4 14v-3h3" stroke="#5b2f8a" stroke-width="2" fill="none" style="fill:none;stroke:#5b2f8a;stroke-width:2"/></svg> Docente e IA, en varias vueltas</span>
+  </div>
+  <ol class="timeline">
+    <li class="step docente">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 16 16" role="img" aria-label="Docente"><circle cx="8" cy="5" r="3" fill="#9c3a1e" style="fill:#9c3a1e"/><path d="M2 15c0-4 3-6 6-6s6 2 6 6z" fill="#9c3a1e" style="fill:#9c3a1e"/></svg></div>
+      <div class="caja"><div class="rol">Paso 1 · Docente</div><div class="txt"><b>Define</b> la progresión fonética (vocales, L, M, S y P) y los criterios didácticos.</div></div>
+    </li>
+    <li class="step ia">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 16 16" role="img" aria-label="IA"><rect x="2" y="3" width="12" height="10" rx="2" fill="#24566e" style="fill:#24566e"/><circle cx="6" cy="8" r="1.4" fill="#fff" style="fill:#fff"/><circle cx="10" cy="8" r="1.4" fill="#fff" style="fill:#fff"/></svg></div>
+      <div class="caja"><div class="rol">Paso 2 · IA</div><div class="txt"><b>Programa</b> la app en un solo archivo HTML, con sus ilustraciones SVG, y redacta la guía y la circular para las familias.</div></div>
+    </li>
+    <li class="step mixto">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 16 16" role="img" aria-label="Docente e IA en varias vueltas"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3" stroke="#5b2f8a" stroke-width="2" fill="none" style="fill:none;stroke:#5b2f8a;stroke-width:2"/><path d="M12 2v3H9M4 14v-3h3" stroke="#5b2f8a" stroke-width="2" fill="none" style="fill:none;stroke:#5b2f8a;stroke-width:2"/></svg></div>
+      <div class="caja"><div class="rol">Paso 3 · Docente ↔ IA</div><div class="txt"><b>Prueba</b> cada pantalla y cada palabra y pide ajustes: pronunciación de sílabas y tildes, botón de borrar, reinicio de estrellas y guía integrada para familias.</div>
+      <p class="bucle">Pide → prueba → corrige → vuelve a pedir. Así funciona la Aumentación.</p></div>
+    </li>
+    <li class="step mixto">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 16 16" role="img" aria-label="Docente e IA en varias vueltas"><path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3" stroke="#5b2f8a" stroke-width="2" fill="none" style="fill:none;stroke:#5b2f8a;stroke-width:2"/><path d="M12 2v3H9M4 14v-3h3" stroke="#5b2f8a" stroke-width="2" fill="none" style="fill:none;stroke:#5b2f8a;stroke-width:2"/></svg></div>
+      <div class="caja"><div class="rol">Paso 4 · Docente ↔ IA</div><div class="txt"><b>Revisa</b> los apoyos DUA con el texto de ayuda del grupo y anota qué podría añadirse.</div></div>
+    </li>
+    <li class="step docente">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 16 16" role="img" aria-label="Docente"><circle cx="8" cy="5" r="3" fill="#9c3a1e" style="fill:#9c3a1e"/><path d="M2 15c0-4 3-6 6-6s6 2 6 6z" fill="#9c3a1e" style="fill:#9c3a1e"/></svg></div>
+      <div class="caja"><div class="rol">Paso 5 · Docente</div><div class="txt"><b>Comprueba</b> la app en varios dispositivos, la publica y la usa en el aula y en casa.</div></div>
+    </li>
+  </ol>
+</section>
+
+<section id="cuatro-d">
+  <h2><span class="n">3</span>Las 4D en este caso</h2>
+  <div class="grid4">
+    <div class="card d-deleg"><h3>Delegación</h3>
+      <p>Ella fijó la progresión fonética, los criterios y las pruebas de uso. La IA programó, ilustró y redactó los materiales para familias. No delegó la validación pedagógica ni la evaluación del alumnado.</p>
+      <p class="ens"><b>Qué nos enseña</b><br>Lo que no se delega es lo que decide si se aprende.</p></div>
+    <div class="card d-desc"><h3>Descripción</h3>
+      <p>Curso, letra ligada en pauta doble, seis minijuegos graduados, guía y circular para familias, y un límite estricto: solo vocales y L, M, S y P, sin «ll».</p>
+      <p class="ens"><b>Qué nos enseña</b><br>Una restricción clara («solo estas letras») ahorra muchas vueltas.</p></div>
+    <div class="card d-disc"><h3>Discernimiento</h3>
+      <p>Probó cada pantalla y cada palabra, ajustó la pronunciación de sílabas y tildes, y mantuvo un diseño limpio que no infantiliza ni rebaja el reto lector.</p>
+      <p class="ens"><b>Qué nos enseña</b><br>Con voz sintética, hay que escucharla, no solo leerla.</p></div>
+    <div class="card d-dili"><h3>Diligencia</h3>
+      <p>Verificó el funcionamiento y la ortografía en varios dispositivos, dejó constancia del uso de IA en la ficha y la app no pide datos ni registro.</p>
+      <p class="ens"><b>Qué nos enseña</b><br>Si la app no pide usuario, no hay datos que proteger.</p></div>
+  </div>
+</section>
+
+<section id="prompt">
+  <h2><span class="n">4</span>Cómo pedirlo</h2>
+  <div class="nota">
+    <span class="et">Si lo pruebas tú · nota didáctica</span>
+    <p>La ficha no recoge el prompt literal. Esta plantilla está hecha con lo que cuenta en su Descripción, como punto de partida:</p>
+    <div class="prompt">
+      <span class="m m-ctx">Soy docente de 1.º de Primaria y trabajo el inicio de la lectoescritura con letra ligada en pauta doble.</span>
+      <span class="m m-tar">Crea una aplicación web con seis minijuegos graduados de lectura y escritura, una guía de ayuda integrada y una circular para las familias.</span>
+      <span class="m m-for">Todo en un único archivo HTML, con voz en español.</span>
+      <span class="m m-cri">Usa solo palabras con vocales y las letras L, M, S y P, sin el dígrafo «ll». Que se pueda borrar y volver a empezar sin penalización y que no pida datos del alumnado.</span>
+    </div>
+    <div class="leyenda-p">
+      <span><i class="sw" style="background:#1f4e8c"></i>Contexto</span>
+      <span><i class="sw" style="background:#8a4b00"></i>Tarea</span>
+      <span><i class="sw" style="background:#1b6b3f"></i>Formato</span>
+      <span><i class="sw" style="background:#5b2f8a"></i>Criterios</span>
+    </div>
+  </div>
+</section>
+
+<section id="dua">
+  <h2><span class="n">5</span>Para todo el alumnado (DUA)</h2>
+  <div class="dua">
+    <div class="card"><h3>Implicación</h3>
+      <p>Seis retos progresivos con retroalimentación amable, y botones para borrar o reiniciar las estrellas sin penalización. La guía implica a las familias.</p>
+      <p class="mas">Deja apuntado: elegir nivel o longitud de palabra y pequeños objetivos de sesión.</p></div>
+    <div class="card"><h3>Representación</h3>
+      <p>Ilustraciones, color por sílaba, locución en español y letra ligada o mayúsculas sobre pauta doble.</p>
+      <p class="mas">Deja apuntado: regular la velocidad de la voz, alto contraste y tamaño de letra.</p></div>
+    <div class="card"><h3>Acción y expresión</h3>
+      <p>Respuestas graduadas: tocar imágenes o artículos, componer con bloques silábicos y escribir con teclado.</p>
+      <p class="mas">Deja apuntado: manejar todos los juegos solo con teclado y grabar la propia lectura.</p></div>
+  </div>
+  <div class="check">
+    <svg width="18" height="18" viewBox="0 0 18 18" role="img" aria-label="Comprobado"><rect width="18" height="18" rx="4" fill="#1b6b3f" style="fill:#1b6b3f"/><path d="M4 9l3.5 3.5L14 6" stroke="#fff" stroke-width="2.2" fill="none" style="fill:none;stroke:#fff;stroke-width:2.2"/></svg>
+    <span><b>Comprobado por la autora:</b> el diseño no infantiliza ni rebaja el reto lector.</span>
+  </div>
+  <p class="marco">Marco citado en la ficha: Decreto 101/2023, de 9 de mayo (arts. 4.d y 7). Comprobar en BOJA.</p>
+</section>
+
+<section id="resultado">
+  <h2><span class="n">6</span>Resultado</h2>
+  <div class="res">
+    <div class="dato"><div class="v">15-20 min</div><div class="l">por sesión</div></div>
+    <div class="dato"><div class="v">Varias semanas</div><div class="l">del primer trimestre</div></div>
+    <div class="dato"><div class="v">Aula y casa</div><div class="l">con guía para familias</div></div>
+  </div>
+</section>
+
+<div class="duo">
+<section id="pruebalo">
+  <h2><span class="n">7</span>Pruébalo tú</h2>
+  <div class="nota">
+    <span class="et">Nota didáctica</span>
+    <ol class="pasos">
+      <li>Decide primero qué letras entran y cuáles no, y díselo a la IA como regla.</li>
+      <li>Pide la app con esa regla, varios juegos graduados y una guía para las familias.</li>
+      <li>Escucha cada palabra con la voz antes de darla por buena.</li>
+    </ol>
+  </div>
+</section>
+<section id="comprueba">
+  <h2><span class="n">8</span>Antes de usarlo, comprueba</h2>
+  <ul class="comp">
+    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="#1d2430" stroke-width="2" style="fill:none;stroke:#1d2430;stroke-width:2"/></svg>Que todas las palabras usan solo las letras trabajadas.</li>
+    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="#1d2430" stroke-width="2" style="fill:none;stroke:#1d2430;stroke-width:2"/></svg>Que la voz pronuncia bien sílabas y tildes en tus equipos.</li>
+    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="#1d2430" stroke-width="2" style="fill:none;stroke:#1d2430;stroke-width:2"/></svg>Que la letra ligada coincide con el modelo del centro.</li>
+    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="#1d2430" stroke-width="2" style="fill:none;stroke:#1d2430;stroke-width:2"/></svg>Que la app sigue sin pedir nombres ni datos del alumnado.</li>
+  </ul>
+</section>
+</div>
+
+<div class="gt-pie">
+  <p>La aventura de las letras · Grupo de Trabajo "IA en la práctica docente", CEIP San Fernando, curso 2026/2027 · CC BY-NC-SA 4.0. Basado en el marco AI Fluency de R. Dakan y J. Feller (con Anthropic), CC BY-NC-SA 4.0. Elaborado con apoyo de IA generativa; contenido revisado por el profesorado autor.</p>
+  <p><b>Autoría de la actividad:</b> María Isabel Fernández Marchena</p>
+</div>
+
+</div></div>
+</body>
+</html>
